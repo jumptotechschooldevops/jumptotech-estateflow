@@ -85,3 +85,28 @@ variable "eks_node_disk_size" {
   type        = number
   default     = 20
 }
+
+variable "db_engine_version" {
+  description = "PostgreSQL engine version"
+  type        = string
+}
+
+variable "db_instance_class" {
+  description = "RDS database instance type"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "db_name" {
+  description = "EstateFlow database name"
+  type        = string
+  default     = "estateflow"
+}
+
+variable "db_username" {
+  description = "Database master username"
+  type        = string
+  default     = "estateadmin"
+}
+
+

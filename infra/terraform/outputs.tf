@@ -88,3 +88,31 @@ output "eks_node_role_arn" {
   description = "EKS worker node IAM role ARN"
   value       = aws_iam_role.eks_node.arn
 }
+
+output "rds_identifier" {
+  value = module.database.identifier
+}
+
+output "rds_endpoint" {
+  value = module.database.endpoint
+}
+
+output "rds_address" {
+  value = module.database.address
+}
+
+output "rds_port" {
+  value = module.database.port
+}
+
+output "rds_database_name" {
+  value = module.database.database_name
+}
+
+output "rds_security_group_id" {
+  value = module.database.security_group_id
+}
+
+output "rds_secret_arn" {
+  value = module.database.secret_arn
+}
