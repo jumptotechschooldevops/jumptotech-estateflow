@@ -4,12 +4,8 @@ module "database" {
   name_prefix = local.name_prefix
   common_tags = local.common_tags
 
-  vpc_id = aws_vpc.main.id
-
-  db_subnet_ids = [
-    for key, subnet in aws_subnet.main :
-    subnet.id if var.subnets[key].type == "db"
-  ]
+  vpc_id        = module.network.vpc_id
+  db_subnet_ids = module.network.private_db_subnet_ids
 
   eks_security_group_id = aws_eks_cluster.main.vpc_config[0].cluster_security_group_id
 

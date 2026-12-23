@@ -3,10 +3,7 @@ resource "aws_eks_node_group" "main" {
   node_group_name = "${local.name_prefix}-nodegroup"
   node_role_arn   = aws_iam_role.eks_node.arn
 
-  subnet_ids = [
-    for key, subnet in aws_subnet.main :
-    subnet.id if var.subnets[key].type == "app"
-  ]
+  subnet_ids = module.network.private_app_subnet_ids
 
   instance_types = var.eks_node_instance_types
   capacity_type  = "ON_DEMAND"
@@ -32,7 +29,7 @@ resource "aws_eks_node_group" "main" {
     aws_iam_role_policy_attachment.eks_worker_node,
     aws_iam_role_policy_attachment.eks_node_ecr,
     aws_iam_role_policy_attachment.eks_node_cni,
-    aws_route_table_association.private
+    module.network
   ]
 
   tags = local.common_tags

@@ -5,10 +5,7 @@ resource "aws_eks_cluster" "main" {
   version = "1.34"
 
   vpc_config {
-    subnet_ids = [
-      for key, subnet in aws_subnet.main :
-      subnet.id if var.subnets[key].type == "app"
-    ]
+    subnet_ids = module.network.private_app_subnet_ids
 
     endpoint_private_access = true
     endpoint_public_access  = true
