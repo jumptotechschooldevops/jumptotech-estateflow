@@ -1,9 +1,9 @@
-resource "aws_vpc" "main" {
-  cidr_block           = var.vpc_cidr
-  enable_dns_support   = true
-  enable_dns_hostnames = true
+module "network" {
+  source = "./modules/vpc"
 
-  tags = {
-    Name = "jumptotech-${var.environment}-vpc"
-  }
+  vpc_cidr    = var.vpc_cidr
+  environment = var.environment
+  subnets     = var.subnets
+  name_prefix = local.name_prefix
+  common_tags = local.common_tags
 }
